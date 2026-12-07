@@ -1,0 +1,64 @@
+# IndexTTS 2.0 LoRA 训练配方（M3 用，逐项可追溯）
+#
+# 来源（均为 2026-12-05 拉取源码核对，非二手描述）：
+#   risingore/index-tts-2-lora  MIT        train.py 默认参数 + extract_codec.py
+#   asr-pub/index-tts-lora      Apache-2.0 finetune_models/config.yaml 的 train 段
+# 两家的 lora/optimizer 数值完全一致，差异只在调度：risingore 15 epoch × batch 4，
+# asr-pub 固定 batch 1 + 梯度累积 4 + 每 epoch 150 步 + 早停 patience 1。
+# 本项目取 asr-pub 的调度（样本少时步数固定，epoch 不等于样本数，换语料量不用改配置）。
+#
+# 许可提醒：代码许可只覆盖代码。权重继承上游 bilibili 许可（GitHub 标 NOASSERTION），
+# LoRA 产物属衍生作品，不得公开分发。
+
+version: "2.0"
+status: candidate            # candidate=照抄未经本地验证；validated=跑过且记录 diff
+
+dataset:
+  sample_rate: 24000         # 2.0 原生；与 2.5 的 22050 不通用
+  min_duration_sec: 1.0      # extract_codec 的 --min-duration
+  max_duration_sec: 20.0     # extract_codec 的 --max-duration；超窗直接跳过不参与训练
+  val_ratio: 0.1
+  split_seed: 42
+  transcript: asr_with_punct # asr-pub 实证：ASR+标点模型未人工校对仍可用；标点必须保留
+
+lora:
+  r: 16
+  alpha: 32                  # = 2r
+  dropout: 0.1
+  bias: none
+  target_modules:            # 4 类 × 24 层 = 96 个矩阵
+    - attn.c_attn
+    - attn.c_proj
+    - mlp.c_fc
+    - mlp.c_proj
+
+optimizer:
+  lr: 5.0e-5
+  loraplus_lr_ratio: 8.0     # B 矩阵学习率 ×8
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  betas: [0.9, 0.999]        # AdamW 默认，两家都未改
+
+schedule:
+  epochs: 15
+  batch_size: 1
+  grad_accum: 4              # 等效 batch 4
+  max_steps_per_epoch: 150
+  early_stopping_patience: 1 # 验证集一停就收，防止把平静语气练成别的调
+  seed: 42
+
+loss:
+  text_weight: 0.1           # 0.1·CE(text) + 0.9·CE(mel)
+
+speaker_condition:
+  init: medoid               # 训练集里到其他样本距离之和最小的那条片段的 condition
+  trainable: true            # 作为 nn.Parameter 一起训练；微调后不再依赖参考音频
+
+output:
+  best_metric: val_loss
+  save_per_epoch: true
+
+runtime:
+  min_vram_gb: 8             # risingore 声明 8GB 可跑；本项目按 8GB 设下限
+  amp: true

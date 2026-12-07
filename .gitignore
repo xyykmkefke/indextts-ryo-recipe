@@ -1,0 +1,54 @@
+# 环境
+.venv/
+.venv-uvr/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 中间产物与数据（不进仓库）
+work/
+参考/
+voice-ryo/corpus/
+voice-ryo/train/
+voice-ryo/out/
+voice-ryo/store/
+voice-ryo/eval/
+voice-ryo/characters/*/prompts/
+voice-ryo/characters/*/adapters/
+.cache/
+tmp/
+
+# 音频 / 权重 / 特征（版权 + 大文件）
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.onnx
+
+# 密钥与本地配置 / 运行时库
+.env
+.env.*
+*.key
+*.sqlite
+*.sqlite3
+db.sqlite
+secrets*
+*.pem
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 工具状态目录
+.arts/
+.codeartsdoer/
+.security/

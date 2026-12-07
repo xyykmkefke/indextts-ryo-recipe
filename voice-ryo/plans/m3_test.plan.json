@@ -1,0 +1,42 @@
+{
+  "model_version": "2.5",
+  "profile": {
+    "path": "C:\\Users\\ASUS\\Desktop\\git sample\\角色语音工坊\\voice-ryo\\characters\\ryo\\profile.yaml",
+    "sha12": "a6e0b848203d"
+  },
+  "script": {
+    "path": "eval\\m3_test.txt",
+    "sha12": "ed4df1c94c1a"
+  },
+  "lang": "ja",
+  "scene": "",
+  "max_chars": 72,
+  "compiled_at": "2026-12-06 20:09:00",
+  "lines": [
+    {
+      "idx": 1,
+      "text": "金ないの？…仕方ないな、貸してあげる。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 3.17,
+      "flag": ""
+    },
+    {
+      "idx": 2,
+      "text": "ベースは四弦だよ。六弦はギターの領分だから。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 3.67,
+      "flag": ""
+    },
+    {
+      "idx": 3,
+      "text": "ふーん。で、今日は練習するの？",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.5,
+      "flag": ""
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,58 @@
+{
+  "model_version": "2.5",
+  "profile": {
+    "path": "C:\\Users\\ASUS\\Desktop\\git sample\\角色语音工坊\\voice-ryo\\characters\\ryo\\profile.yaml",
+    "sha12": "a6e0b848203d"
+  },
+  "script": {
+    "path": "eval\\test_script.txt",
+    "sha12": "94096fceddc5"
+  },
+  "lang": "ja",
+  "scene": "社团教室",
+  "max_chars": 72,
+  "compiled_at": "2026-12-06 12:51:28",
+  "lines": [
+    {
+      "idx": 1,
+      "text": "今日も、なんにもないよ。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.0,
+      "flag": ""
+    },
+    {
+      "idx": 2,
+      "text": "べつに、構わないけど。",
+      "register": "neutral",
+      "pause_after_ms": 400,
+      "est_sec": 1.83,
+      "flag": ""
+    },
+    {
+      "idx": 3,
+      "text": "長い台詞テスト：今日は朝から学校に行って、放課後はスタジオで二人と練習があって、そのあと虹夏と一緒に下北沢まで帰って、",
+      "register": "neutral",
+      "pause_after_ms": 0,
+      "est_sec": 9.83,
+      "flag": ""
+    },
+    {
+      "idx": 4,
+      "text": "夜はファミレスでバイトがあって、帰りにコンビニに寄って、寝る前にベースを少しだけ弾いた。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 7.33,
+      "flag": ""
+    },
+    {
+      "idx": 5,
+      "text": "あの……千円、貸してくれない？",
+      "register": "begging",
+      "pause_after_ms": 200,
+      "est_sec": 2.5,
+      "flag": ""
+    }
+  ],
+  "issues": []
+}

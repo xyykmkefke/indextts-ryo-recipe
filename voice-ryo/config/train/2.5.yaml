@@ -1,0 +1,56 @@
+# IndexTTS 2.5 LoRA 训练配方（M3 用，逐项可追溯）
+#
+# 来源：hxyinan/index-tts25-lora-finetune  MIT  finetune_config.yaml + train_v25.py
+# 作者在 README 明确说明：2.5 的说话人条件换成 campplus + w2v-bert，与 2.0 的 LoRA 方案不通用。
+#
+# 与 2.0 的三处硬差异（混用会直接训崩或音色错乱）：
+#   1. bpe 词表 60509 vs 12000 —— bpe.model 不能混用
+#   2. 采样率 22050 vs 24000
+#   3. LoRA 只打在 attention（c_attn/c_proj），不打 MLP；dropout 0.05、lr 1e-4、LoRA+ ×4
+
+version: "2.5"
+status: candidate
+
+dataset:
+  sample_rate: 22050
+  min_duration_sec: 1.0
+  max_duration_sec: 20.0
+  val_ratio: 0.1
+  split_seed: 42
+  transcript: asr_with_punct
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:            # 2.5 只打注意力，MLP 不动
+    - c_attn
+    - c_proj
+  bias: none
+
+optimizer:
+  lr: 1.0e-4
+  loraplus_lr_ratio: 4.0
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  betas: [0.9, 0.999]
+
+schedule:
+  epochs: 5
+  batch_size: 2
+  grad_accum: 1
+  seed: 42
+
+loss:
+  text_weight: 0.1
+
+output:
+  best_metric: val_mel_loss   # 2.5 版本按 mel 交叉熵挑最优
+  merge_lora: true            # 存盘即合并成整权重，产物可直接给推理用
+  save_per_epoch: true
+
+runtime:
+  min_vram_gb: 8
+
+incompatible_with: "2.0"

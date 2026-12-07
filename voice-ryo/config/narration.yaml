@@ -1,0 +1,42 @@
+# 旁白长文本参数（config/narration.yaml）
+# 每项都带出处；改数值前先读 docs/LONGFORM.md，改完跑 scripts/06_check_narration.py。
+# 来源：Mars-1438/indextts2-longform-workbench 技术路线文档（2026-12），
+#       以及本项目 docs/DESIGN.md 的固定口径（-16 LUFS）。
+
+split:
+  # 四步切分（照抄 split_smart）：句末标点 → 合并 → 逗号顿号 → 标 over 交人工
+  cut_at: ["。", "！", "？", "!", "?", "…", "\n"]   # 只在括号深度 0 处生效
+  fallback_cut_at: ["，", "、"]
+  over_policy: flag            # flag=整段保留并标记，禁止 silent_truncate
+  # 字数上限不独立拍，由 语速 × 段时长 反算（见 limits）
+
+limits:
+  segment_seconds: [6, 12]     # 旁白切段时长窗（太短会碎，太长会漂）
+  est_cps:                     # 字/秒；zh 来自来源文档，ja 为 provisional
+    zh: 3.5
+    ja: 6.0                    # 待 M1 实测：用已生成 take 的 字数/时长 反推后覆盖
+  ja_cps_status: provisional
+  # max_chars = floor(est_cps[l] × segment_seconds[1])，由 06 脚本校验，不手写死值
+  reference_max_chars:         # 仅为可读性列出，实际以反算为准
+    zh: 42
+    ja: 72
+
+pause:
+  default_ms: 200              # 行间默认停顿
+  max_ms: 5000                 # 字幕空档/显式 [pause] 的上限
+  in_take_fingerprint: false   # 关键：停顿不进 take 指纹，改停顿不触发重合成
+
+splice:
+  crossfade_ms: 120            # 段落拼接去咔哒；不是 DSP 分块的 600ms
+  fade_clamp: ratio            # 淡入+淡出 ≤ 段时长
+  fade_max_ratio: 0.4          # 超过 40% 截断
+
+loudness:
+  target_lufs: -16
+  tolerance_lu: 1.0
+  peak_ceiling_dbfs: -1.0      # 峰值天花板
+  warn_when_within_db: 2.0     # 峰值离天花板这么近就提示降 2-3 dB
+
+drift:
+  check_every_min: 2
+  max_similarity_drift: 0.05

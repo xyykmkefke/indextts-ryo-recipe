@@ -1,0 +1,22 @@
+# 语料处理参数（scripts/ 全部读这一份）
+
+slice:
+  min_sec: 3.0          # 短于此的切片尝试与相邻合并
+  max_sec: 10.0         # 长于此的切片强制拆分
+  silence_db: -35       # silencedetect 阈值
+  min_silence_sec: 0.28 # 认定停顿时长
+  pad_ms: 80            # 切片首尾保留静音
+  sample_rate: 48000    # 与 tools/pipeline.py 实际输出对齐（2026-12-06 口径收敛：
+                        # 48k/24bit 为母带，训练前由各配方自行重采样 24k/22.05k；
+                        # 旧 44.1k/16bit 口径作废，见《规范分析》P1）
+  channels: 1
+
+qc:
+  peak_dbfs_max: -1.0    # 峰值高于此判削波风险
+  clip_ratio_max: 0.001  # 满幅采样点占比上限
+  snr_db_min: 15.0       # 粗估信噪比下限
+  dc_offset_max: 0.01
+  lead_silence_max_ms: 300
+  tail_silence_max_ms: 400
+
+naming: "{char}_{ep}_{idx:03d}"

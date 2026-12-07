@@ -1,0 +1,66 @@
+{
+  "model_version": "2.5",
+  "profile": {
+    "path": "C:\\Users\\ASUS\\Desktop\\git sample\\角色语音工坊\\voice-ryo\\characters\\ryo\\profile.yaml",
+    "sha12": "b98ab4fefeb1"
+  },
+  "script": {
+    "path": "eval\\m3_10s.txt",
+    "sha12": "323da4dc7c05"
+  },
+  "lang": "ja",
+  "scene": "",
+  "max_chars": 72,
+  "compiled_at": "2026-12-06 20:59:53",
+  "lines": [
+    {
+      "idx": 1,
+      "text": "ベースの弦が切れちゃって。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.17,
+      "flag": ""
+    },
+    {
+      "idx": 2,
+      "text": "替えないといけないんだけど、問題はいつものお金。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 4.0,
+      "flag": ""
+    },
+    {
+      "idx": 3,
+      "text": "バイト代がまだ入ってないの。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.33,
+      "flag": ""
+    },
+    {
+      "idx": 4,
+      "text": "誰か涼を布教してくれない？ひひ。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.67,
+      "flag": ""
+    },
+    {
+      "idx": 5,
+      "text": "あ、でも今日はライブの棚片付けって言われてたっけ。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 4.17,
+      "flag": ""
+    },
+    {
+      "idx": 6,
+      "text": "面倒だなぁ。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.0,
+      "flag": ""
+    }
+  ],
+  "issues": []
+}

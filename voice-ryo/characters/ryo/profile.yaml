@@ -1,0 +1,97 @@
+# 山田凉 · 角色语音档案
+# 唯一事实来源：所有合成参数从这里读，代码里不硬编码
+# 字段说明见 docs/SOURCES.md
+
+identity:
+  name: 山田凉
+  name_ja: 山田リョウ
+  source: 孤独摇滚！
+  cv_ja: 水野朔
+  cv_zh: 张雨曦
+  lang: ja               # 已定：日语原声。中文台词属跨语种，接受轻口音或改配音版
+  use: narration         # 用途：视频/播客旁白，长文本优先
+  pitch_range: [165, 225]   # Hz，质检用，超出即判异常
+  speed: 0.82                # v3 6.4cps 基础上再微加速，2026-12-06
+  tags: [冷淡, 平铺, 中低音, 略沙哑, 少女音, 无表情]
+
+# 音色参考：选"最无聊"的平淡陈述段，不要名场面
+timbre:
+  primary: prompts/timbre_deadpan.wav
+  alternates: [prompts/timbre_low.wav]
+  notes: 8-12s，单人，无BGM，无混响，一句内音高变化极小
+
+# 情绪池：neutral 是默认 90%，其余是例外状态
+emotion_pool:
+
+  neutral:
+    prompt: null           # 引擎映射（2.5 实测，scripts/07）：不传情绪参数＝以音色参考为情绪源
+                           # （alpha 被引擎强制 1.0；与全零 emo_vector 数学等价，见 DESIGN §5.2 映射表）
+    alpha: 0.0             # 语义保留：不叠加外部情绪；平淡靠 timbre.primary 的选取（F0 std ≤ 18Hz）
+    desc: 面无表情陈述，句尾下沉，低起伏
+    overrides: {speed: 0.82}
+    f0_std_max: 18         # Hz，超过即判"过度表演"
+
+  deadpan_sarcasm:
+    prompt: prompts/emo_flat_sarcasm.wav
+    alpha: 0.35
+    desc: 一本正经地胡说八道、冷嘲
+    overrides: {speed: 0.82}
+    f0_std_max: 24
+
+  rock_talk:
+    prompt: prompts/emo_excited.wav
+    alpha: 0.75
+    desc: 聊贝斯/摇滚，语速变快、音量抬高、句子变长
+    overrides: {speed: 1.00}
+    f0_std_max: 40
+
+  begging:
+    prompt: prompts/emo_begging.wav
+    alpha: 0.85
+    desc: 借钱、没钱吃饭时的谄媚腔
+    overrides: {speed: 0.91}
+    f0_std_max: 30
+
+  drunk:
+    prompt: prompts/emo_drunk.wav
+    alpha: 1.0
+    desc: 醉态，话多、意义不明、言行粗犷
+    overrides: {speed: 1.04}
+    f0_std_max: 45
+
+# 拼音纠音（中文台词时用）；日语时改用假名 G2P
+lexicon:
+  行: xing2
+  重: chong2
+  了: le0
+  贝斯: bei4 si1
+
+# 非语言发声：不靠生成，靠素材拼接
+nonverbal:
+  enabled: true
+  clips: prompts/nonverbal/    # 叹气、啧、轻笑、吸气
+  tags: [sigh, tsk, chuckle, inhale]
+
+synth:
+  takes: 4
+  # 字数上限由「语速 × 段时长」反算（config/narration.yaml: limits），不手写单值：
+  # zh 3.5 字/秒 × 12 秒 = 42；ja 6.0 假名/秒 × 12 秒 = 72（日语语速待 M1 实测）
+  max_chars_per_segment: {zh: 42, ja: 72}
+  silence_between: 0.2     # 秒；来源 200ms，旁白语域可在 register 里覆盖到 0.35
+  seed: 42                 # v1复现验证:seed42稳定(seed777时t1崩),定死保证可复现
+  style: deadpan           # 打分模式：deadpan = 低F0方差优先
+  lufs: -16
+
+eval:
+  cases: eval/cases.jsonl
+  min_similarity: 0.75     # 说话人余弦相似度下限
+  max_cer: 0.03
+
+# 旁白长文本要求（用途决定，M2 必须满足）
+narration:
+  segment_seconds: [6, 12]     # 切段时长，太短会碎，太长会漂
+  segment_overlap_ms: 120      # 拼接处交叉淡化
+  lufs: -16
+  lufs_tolerance: 1.0
+  drift_check_every_min: 2     # 每 2 分钟抽样比对音色相似度
+  max_similarity_drift: 0.05

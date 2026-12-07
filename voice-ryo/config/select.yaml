@@ -1,0 +1,22 @@
+# 择优权重（DESIGN §5.4）：打分只排序和淘汰，不替人做采用（P4）
+# 分数存原始值（scores 表），权重改了随时可重算排名，不用重新合成。
+# f0 组件两种模式：
+#   penalty  F0 标准差越低越好（neutral / deadpan_sarcasm——"过度表演"是回归缺陷）
+#   bonus    起伏是特征，越高越好（rock_talk / drunk—— DESIGN §5.4 示例口径）
+# f0 参考线用 profile.yaml emotion_pool.<档>.f0_std_max（Hz）。
+select:
+  neutral:
+    weights: {spk_sim: 0.4, f0: 0.4, cer: 0.2}
+    f0_mode: penalty
+  deadpan_sarcasm:
+    weights: {spk_sim: 0.4, f0: 0.4, cer: 0.2}
+    f0_mode: penalty
+  rock_talk:
+    weights: {spk_sim: 0.5, f0: 0.3, cer: 0.2}
+    f0_mode: bonus
+  begging:
+    weights: {spk_sim: 0.4, f0: 0.3, cer: 0.3}   # 待真实素材后调
+    f0_mode: bonus
+  drunk:
+    weights: {spk_sim: 0.4, f0: 0.3, cer: 0.3}   # 待真实素材后调
+    f0_mode: bonus

@@ -1,0 +1,178 @@
+{
+  "model_version": "2.5",
+  "profile": {
+    "path": "C:\\Users\\ASUS\\Desktop\\git sample\\角色语音工坊\\voice-ryo\\characters\\ryo\\profile.yaml",
+    "sha12": "a6e0b848203d"
+  },
+  "script": {
+    "path": "eval\\m1_smoke_20.txt",
+    "sha12": "915c42de99e4"
+  },
+  "lang": "ja",
+  "scene": "",
+  "max_chars": 72,
+  "compiled_at": "2026-12-06 13:04:05",
+  "lines": [
+    {
+      "idx": 1,
+      "text": "別に……なんでもない。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.83,
+      "flag": ""
+    },
+    {
+      "idx": 2,
+      "text": "今日も何もなかった。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.67,
+      "flag": ""
+    },
+    {
+      "idx": 3,
+      "text": "そう、だと思う。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.33,
+      "flag": ""
+    },
+    {
+      "idx": 4,
+      "text": "私は別に構わないけど。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.83,
+      "flag": ""
+    },
+    {
+      "idx": 5,
+      "text": "それで？",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 0.67,
+      "flag": ""
+    },
+    {
+      "idx": 6,
+      "text": "まあ、悪くはない。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.5,
+      "flag": ""
+    },
+    {
+      "idx": 7,
+      "text": "うん、わかった。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.33,
+      "flag": ""
+    },
+    {
+      "idx": 8,
+      "text": "バイト、行ってくる。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.67,
+      "flag": ""
+    },
+    {
+      "idx": 9,
+      "text": "ベースの弦、変えなきゃ。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.0,
+      "flag": ""
+    },
+    {
+      "idx": 10,
+      "text": "このバンド、続けたい。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.83,
+      "flag": ""
+    },
+    {
+      "idx": 11,
+      "text": "お腹すいた……。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.33,
+      "flag": ""
+    },
+    {
+      "idx": 12,
+      "text": "お金がない。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.0,
+      "flag": ""
+    },
+    {
+      "idx": 13,
+      "text": "貸してくれる？",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.17,
+      "flag": ""
+    },
+    {
+      "idx": 14,
+      "text": "返すから、本当に。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.5,
+      "flag": ""
+    },
+    {
+      "idx": 15,
+      "text": "ごめん、遅れた。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.33,
+      "flag": ""
+    },
+    {
+      "idx": 16,
+      "text": "昨日は寝てた。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.17,
+      "flag": ""
+    },
+    {
+      "idx": 17,
+      "text": "明日も、ここに来る。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.67,
+      "flag": ""
+    },
+    {
+      "idx": 18,
+      "text": "虹夏はうるさい。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 1.33,
+      "flag": ""
+    },
+    {
+      "idx": 19,
+      "text": "後藤ひとり、変わってるね。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.17,
+      "flag": ""
+    },
+    {
+      "idx": 20,
+      "text": "私たち、結束バンドだから。",
+      "register": "neutral",
+      "pause_after_ms": 200,
+      "est_sec": 2.17,
+      "flag": ""
+    }
+  ],
+  "issues": []
+}

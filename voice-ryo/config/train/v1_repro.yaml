@@ -1,0 +1,64 @@
+# IndexTTS-2.5 LoRA 微调配置（M3，基于 hxyinan/index-tts25-lora-finetune master）
+# 与参考版差异：
+#   1. 路径适配本机（模型目录 / 数据目录）
+#   2. epochs 5→20：34 条训练样本 batch 2 = 17 步/轮，5 轮=85 步不足以记忆音色；
+#      靠 val_mel_loss 挑 best_model 防过拟合（PROJECT §11 M3 行可追溯）
+version: "2.5"
+
+dataset:
+    bpe_model: bpe.model
+    sample_rate: 22050
+
+gpt_checkpoint: gpt_base_backup.pth   # 训练输入须原始 UnifiedVoice 格式；gpt.pth 是推理格式(带 inference_model 前缀)不能做训练输入，v1 已备份 gpt_v1_backup.pth
+
+gpt:
+    model_dim: 1280
+    max_mel_tokens: 1815
+    max_text_tokens: 600
+    heads: 20
+    use_mel_codes_as_input: true
+    mel_length_compression: 1024
+    layers: 24
+    number_text_tokens: 60509
+    number_mel_codes: 8194
+    start_mel_token: 8192
+    stop_mel_token: 8193
+    start_text_token: 0
+    stop_text_token: 1
+    train_solo_embeddings: false
+    condition_type: "conformer_perceiver"
+    condition_module:
+        output_size: 512
+        linear_units: 2048
+        attention_heads: 8
+        num_blocks: 6
+        input_layer: "conv2d2"
+        perceiver_mult: 2
+    emo_condition_module:
+        output_size: 512
+        linear_units: 1024
+        attention_heads: 4
+        num_blocks: 4
+        input_layer: "conv2d2"
+        perceiver_mult: 2
+
+train:
+    seed: 42
+    epochs: 8
+    batch_size: 2
+    text_weight: 0.1
+    max_grad_norm: 1.0
+    finetune_model_dir: <INDEX_TTS_ROOT>/checkpoints
+    data_path: <RYO_ROOT>/voice-ryo/train/m3/processed_data_v1/audio_list.v5
+    lora:
+        r: 16
+        lora_alpha: 32
+        lora_dropout: 0.05
+        target_modules:
+            - "c_attn"
+            - "c_proj"
+    optimizer:
+        learning_rate: 5.0e-5
+        loraplus_lr_ratio: 1.0
+        weight_decay: 0.01
+        warmup_ratio: 0.03
