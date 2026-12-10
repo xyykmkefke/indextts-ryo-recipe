@@ -102,12 +102,16 @@ def render_plan(plan_path: Path, out_wav: Path | None = None, *, auto: bool = Fa
     for l in plan["lines"]:
         text = l["text"].strip()
         register = l.get("register", "neutral")
-        line_row = conn.execute(
-            "SELECT id FROM lines WHERE text=? AND register=? ORDER BY id DESC LIMIT 1",
-            (text, register)).fetchone()
+        line_id = l.get("line_id")
+        if line_id is None:
+            # 旧 plan 兼容：无 line_id 时回退到 text+register 取最新行
+            line_row = conn.execute(
+                "SELECT id FROM lines WHERE text=? AND register=? ORDER BY id DESC LIMIT 1",
+                (text, register)).fetchone()
+            line_id = int(line_row["id"]) if line_row else None
         take, mode = (None, "missing")
-        if line_row:
-            take, mode = pick_take(conn, int(line_row["id"]), auto)
+        if line_id is not None:
+            take, mode = pick_take(conn, int(line_id), auto)
         if take is None:
             if skip_missing:
                 report["lines"].append({"idx": l["idx"], "text": text, "mode": "skipped"})

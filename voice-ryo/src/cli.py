@@ -87,6 +87,7 @@ def do_synthesize(items: list[dict], *, lang: str, takes: int, seed_base: int,
             params_json = json.dumps({**params, "spk": str(spk)}, ensure_ascii=False,
                                       sort_keys=True)
             line_id = S.get_line(conn, text, register, lang, params_json)
+            it["line_id"] = line_id  # 回填精确行号，render 依赖它消歧同文本多行
             for i in range(takes):
                 seed = seed_base + i
                 sha = E.fingerprint(text, params, eng.name, profile_ver, seed, str(spk))
@@ -287,9 +288,13 @@ def main() -> int:
     print(f"执行 plan {pf.name}：{len(plan['lines'])} 行 × {takes} take，引擎 {eng.name}")
     if plan["issues"]:
         print(f"[WARN] plan 带 {len(plan['issues'])} 个 issue（含 over 行，见 plan 文件）")
-    return do_synthesize(plan["lines"], lang=lang, takes=takes, seed_base=a.seed,
-                         spk=spk, prof=prof, profile_ver=profile_ver, eng=eng,
-                         plan_id=str(pf))
+    rc = do_synthesize(plan["lines"], lang=lang, takes=takes, seed_base=a.seed,
+                       spk=spk, prof=prof, profile_ver=profile_ver, eng=eng,
+                       plan_id=str(pf))
+    if any("line_id" in l for l in plan["lines"]):
+        # 落库后把 line_id 回填 plan（保持 JSON 可读，旧 plan 无此字段仍兼容）
+        pf.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rc
 
 
 if __name__ == "__main__":
