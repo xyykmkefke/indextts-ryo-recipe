@@ -110,16 +110,29 @@ class InprocEngine:
     # （scripts/08 实测同 seed 重跑 bit 级一致）。
 
 
+def _weights_tag() -> str:
+    """微调权重标识：size + mtime，避免把 5GB 权重读进缓存键。
+    换权重（v1→v2）后指纹变化，不再命中旧 take；路径未配置时返回 unknown，
+    保持与脱敏占位路径兼容（真实部署替换 <INDEX_TTS_ROOT> 后生效）。"""
+    p = ENGINE_DIR / "checkpoints" / "gpt.pth"
+    try:
+        st = p.stat()
+    except OSError:
+        return "unknown"
+    return f"{st.st_size}:{int(st.st_mtime)}"
+
+
 def fingerprint(text: str, params: dict, engine: str, profile_ver: str, seed: int,
                 spk_prompt: str) -> str:
-    """P5 内容寻址：sha256(text + synth_params + engine + profile_ver + seed)。
+    """P5 内容寻址：sha256(text + synth_params + engine + profile_ver + seed + weights)。
     spk_prompt 进 params_json（M1 支持临时参考音频覆盖；正式化后由 profile_ver 覆盖）。
-    pause 等时间轴属性不进指纹（06 卡死）。"""
+    pause 等时间轴属性不进指纹（06 卡死）；weights 只取 size+mtime，不读权重内容。"""
     import hashlib
 
     blob = json.dumps({
         "text": text, "params": params, "engine": engine,
         "profile_ver": profile_ver, "seed": seed, "spk": str(spk_prompt),
+        "weights": _weights_tag(),
     }, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 

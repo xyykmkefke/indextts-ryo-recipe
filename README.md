@@ -49,6 +49,8 @@ config/                    # 顶层配置
 
 - 脚本与配置中保留了作者本机的绝对路径（形如 `C:/Users/.../角色语音工坊`），**复用前请整体替换为你自己的项目根目录与 IndexTTS 路径**；
 - 这些脚本是"个人工程快照"，不保证开箱即跑，需按 `profile.yaml` 与 `config/` 调整。
+- **当前 `voice-ryo/config/train/m3_finetune.yaml` 已漂移**（`epochs: 4`、104 条 UVR 数据），不能直接复现 v1；v1 复现须按 `docs/V1_FROM_SCRATCH.md` §8/§14 改回 `epochs: 8` + `audio_list.v5.tsv` + `processed_data`。
+- 缓存键已于 2026-12-10 补入权重指纹（`gpt.pth` 的 size+mtime），换微调权重后旧 take 不再被误命中。
 
 ## v1 复现
 

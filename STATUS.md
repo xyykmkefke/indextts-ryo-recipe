@@ -20,6 +20,7 @@
 
 ## 复用提示
 
+- **2026-12-10 复核补丁**：`voice-ryo/src/engine.py` 的 `fingerprint` 纳入 `gpt.pth`（size+mtime），修掉「换权重仍命中旧缓存」；README 补「当前配置已漂移、不能直接复现 v1」。仓库仍为归档状态，不恢复开发。
 - 脚本/配置保留作者本机绝对路径（`C:/Users/...`），复用前需整体替换；
 - 不含任何版权音频、字幕原文与模型权重；
 - 配方与数据归因结论仍有参考价值，见 `voice-ryo/docs/`（ABSORB / TRAINING_PLAYBOOK / V1_FROM_SCRATCH / V8_DATASET）。
