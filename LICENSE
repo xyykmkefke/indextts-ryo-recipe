@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 indextts-ryo-recipe contributors
+Copyright (c) 2026 xyykmkefke (Deckard)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Note: This repository contains only code, documentation and configuration.
-It does NOT include any audio, subtitles, character assets, or model weights.
-Character names and related dialogue are copyrighted by their respective
-rights holders; this project is for technical research only.
