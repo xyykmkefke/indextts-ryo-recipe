@@ -97,7 +97,7 @@ $UVP = '.\.venv-uvr\Scripts\python.exe'                    # 分离 venv（audio
    ├─ gpt_base_backup.pth           ★ 原版备份（3109MB fp16）——回滚用
    ├─ checkpoints\best_model.pth    微调产物源（与 gpt.pth 同内容）+ train_*.txt 训练日志
    └─ codec.pth / config.yaml / hf_cache\(w2v-bert-2.0, campplus, bigvgan)
-D:\QK Download\bctr\                ★ 源 MKV（只读不搬）
+$MKV_DIR\                           ★ 源 MKV（只读不搬；由环境变量 MKV_DIR 指定）
 ```
 
 ---
@@ -130,7 +130,7 @@ Set-Location '<RYO_ROOT>\voice-ryo'
 - **缓存陷阱**：db.sqlite 缓存键不含权重版本。换 gpt.pth 后重合成同句 → 换 spk 路径（复制 deadpan 为 _tmpN.wav）或改参数绕缓存。
 - 已知听感：长句连读 ~8.9 cps、分句版整体 ~6.7 cps（停顿+分句放慢），用户接受。
 
-### 4.2 语料管线（源 MKV 在 D:\QK Download\bctr 不搬动）
+### 4.2 语料管线（源 MKV 在 $MKV_DIR 不搬动）
 
 ```powershell
 & $UVP audio-separator.exe work\uvr_in\S01E01.wav -m 7_HP2-UVR.pth --output_dir work\uvr_out --output_format WAV --single_stem Vocals
