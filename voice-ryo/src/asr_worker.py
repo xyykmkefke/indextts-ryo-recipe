@@ -21,7 +21,7 @@ import json
 import os
 import sys
 
-MODEL_DIR = r"D:\models\whisper"
+MODEL_DIR = os.environ.get("WHISPER_DIR", os.path.join(os.path.expanduser("~"), ".cache", "whisper"))
 FORGE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEXICON = os.path.join(FORGE_ROOT, "config", "asr_lexicon.yaml")
 

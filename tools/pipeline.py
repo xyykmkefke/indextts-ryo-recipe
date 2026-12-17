@@ -39,7 +39,7 @@ SLICES = os.path.join(WORK, "slices")
 ASR = os.path.join(WORK, "asr")
 MANIFEST = os.path.join(ROOT, "manifest.csv")
 LEXICON = os.path.join(ROOT, "config", "asr_lexicon.yaml")
-MODEL_DIR = r"D:\models\whisper"
+MODEL_DIR = os.environ.get("WHISPER_DIR", os.path.join(os.path.expanduser("~"), ".cache", "whisper"))
 
 MEDIA_EXT = (".mkv", ".mp4", ".m4v", ".ts", ".mov", ".flac", ".wav")
 COMMENTARY = ("commentary", "コメンタリー", "副音声", "comment")
@@ -50,11 +50,17 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 def _find_tool(name):
+    # 优先环境变量（FFMPEG / FFPROBE），其次 PATH，最后 FFMPEG_DIR 下探测
+    env = os.environ.get(name.upper())
+    if env and (os.path.isfile(env) or shutil.which(env)):
+        return env
     w = shutil.which(name)
     if w:
         return w
-    for cand in glob.glob(os.path.join(r"D:\tools", "ffmpeg-*", "bin", name + ".exe")):
-        return cand
+    ffdir = os.environ.get("FFMPEG_DIR")
+    if ffdir:
+        for cand in glob.glob(os.path.join(ffdir, "ffmpeg-*", "bin", name + ".exe")):
+            return cand
     return name
 
 

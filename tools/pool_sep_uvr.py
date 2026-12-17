@@ -6,8 +6,8 @@
 import os, glob, subprocess, time
 
 ROOT = r"<RYO_ROOT>"
-MKVDIR = r"D:/QK Download/bctr/BOCCHI THE ROCK! - S01 v2 - (BD Remux 1080p H.264 FLAC)-realpinkgirl321"
-FFMPEG = r"D:/tools/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe"
+MKVDIR = os.environ.get("MKV_DIR", "<MKV_DIR>")
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 SEP = os.path.join(ROOT, ".venv-uvr", "Scripts", "audio-separator.exe")
 MODEL = "7_HP2-UVR.pth"
 

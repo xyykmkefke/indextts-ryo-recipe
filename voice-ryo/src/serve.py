@@ -26,7 +26,7 @@ import tempfile
 import time
 from pathlib import Path
 
-ENGINE_DIR = Path(r"<INDEX_TTS_ROOT>")
+ENGINE_DIR = Path(os.environ.get("INDEXTTS_ROOT", "<INDEX_TTS_ROOT>"))
 
 sys.path.insert(0, str(ENGINE_DIR))
 os.chdir(ENGINE_DIR)

@@ -48,7 +48,7 @@ if os.path.exists(segfile):
         seglist.append((float(row["start"]), float(row["end"]), row["text"]))
     print(f"[{ep_tv}] 复用 whisper_seg.tsv ({len(seglist)} 段)")
 else:
-    model = WhisperModel(r"D:\models\whisper\medium", device="cuda", compute_type="float16")
+    model = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cuda", compute_type="float16")
     voc = glob.glob(f"{ROOT}/work/tv_{ep_tv}/roformer_out/*mel_band_roformer*.wav")[0]
     segs, info = model.transcribe(voc, language="ja", vad_filter=True, beam_size=5, word_timestamps=False)
     seglist = [(round(s.start, 2), round(s.end, 2), s.text.strip()) for s in segs]

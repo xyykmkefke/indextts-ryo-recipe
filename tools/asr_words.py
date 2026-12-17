@@ -12,7 +12,7 @@ from faster_whisper import WhisperModel
 
 ROOT = "<RYO_ROOT>"
 rows = list(csv.DictReader(open(f"{ROOT}/work/final_tofix.tsv", encoding="utf-8-sig"), delimiter="\t"))
-m = WhisperModel(r"D:\models\whisper\medium", device="cuda", compute_type="float16")
+m = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cuda", compute_type="float16")
 out = {}
 for r in rows:
     fp = f"{ROOT}/work/{r['src']}"

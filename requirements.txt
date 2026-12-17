@@ -1,0 +1,26 @@
+# indextts-ryo-recipe 依赖清单
+#
+# 说明：
+#   - IndexTTS 2.5 引擎本体并非 PyPI 包，需按 README 单独安装，并把其根目录配置到
+#     环境变量 INDEXTTS_ROOT（未设置时脚本回退到占位符 <INDEX_TTS_ROOT>）。
+#   - 以下为脚本直接 import 的第三方库；具体版本请按你的 CUDA/驱动/引擎要求自行固定。
+#   - 所有路径类均可通过环境变量覆盖（未设置时回退到通用默认，无需改源码）：
+#       INDEXTTS_ROOT  IndexTTS 2.5 引擎根目录
+#       RYO_ROOT       本项目根目录
+#       FFMPEG         ffmpeg 可执行文件路径
+#       FFMPEG_DIR     ffmpeg 安装目录（用于自动探测 ffmpeg-*/bin）
+#       WHISPER_MODEL  faster-whisper 模型名或本地模型目录（默认 medium）
+#       WHISPER_DIR    faster-whisper 模型下载/缓存根目录
+#       MKV_DIR        原始 MKV 所在目录（pool_sep_* 用）
+
+numpy
+soundfile
+librosa
+torch
+torchaudio
+faster-whisper
+silero-vad
+PyYAML
+fastapi
+uvicorn
+pydantic

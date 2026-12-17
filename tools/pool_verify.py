@@ -21,7 +21,7 @@ os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 from faster_whisper import WhisperModel
 
 ROOT = "<RYO_ROOT>"
-model = WhisperModel(r"D:\models\whisper\medium", device="cuda", compute_type="float16")
+model = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cuda", compute_type="float16")
 
 def run(ep_tv):
     d = f"{ROOT}/work/final_{ep_tv}"

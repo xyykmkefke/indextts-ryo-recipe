@@ -2,7 +2,7 @@
 """voice-ryo 合成引擎适配器（M1 骨架）。
 
 实现 DESIGN §5.2 的 ZeroShotEngine 的 inproc 直连形态：
-  - 引擎：C:\\Users\\ASUS\\Desktop\\index-tts（IndexTTS 2.5，独立 venv，勿混用）
+  - 引擎：<index-tts>（IndexTTS 2.5，独立 venv，勿混用）
   - 档案→infer 参数映射：DESIGN §5.2 映射表（2026-12-06 实测定版）
       neutral      → 不传任何情绪参数（引擎以音色参考为情绪源，alpha 强制 1.0）
       情绪档       → emo_audio_prompt + emo_alpha
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ENGINE_DIR = Path(r"<INDEX_TTS_ROOT>")
+ENGINE_DIR = Path(os.environ.get("INDEXTTS_ROOT", "<INDEX_TTS_ROOT>"))
 MODEL_VER = "2.5"
 
 

@@ -38,7 +38,7 @@ def tail_sec(fp):
     return (len(y) - last) / sr
 
 
-m = WhisperModel(r"D:\models\whisper\medium", device="cuda", compute_type="float16")
+m = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cuda", compute_type="float16")
 hits = {k: 0 for k in TARGET}
 total = {k: 0 for k in TARGET}
 for fp in sorted(glob.glob(f"{ROOT}/work/verify_cover/*.wav")):

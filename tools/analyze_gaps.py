@@ -19,7 +19,7 @@ TEXTS = {1: "私は うまい", 2: "結束バンドだよ", 3: "無理強いす�
 GAP_WARN = 0.30   # 词间静音超过此值视为"断"
 TAIL_WARN = 0.35  # 末尾静音超过此值视为"吞/拖尾"
 
-m = WhisperModel(r"D:\models\whisper\medium", device="cuda", compute_type="float16")
+m = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cuda", compute_type="float16")
 dirs = sys.argv[1:] or ["work/v1_clean"]
 for d in dirs:
     print("=" * 70)

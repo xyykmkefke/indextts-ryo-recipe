@@ -5,7 +5,7 @@ for d in glob.glob(os.path.join(base, "Lib", "site-packages", "nvidia", "*", "bi
 
 from faster_whisper import WhisperModel
 t = time.time()
-m = WhisperModel(r"D:\models\whisper\medium", device="cuda", compute_type="float16")
+m = WhisperModel(os.environ.get("WHISPER_MODEL", "medium"), device="cuda", compute_type="float16")
 print(f"load {time.time()-t:.1f}s")
 
 prompt = ("以下是アニメ「ぼっち・ざ・ろっく！」の台詞です。登場人物は後藤ひとり、伊地知虹夏、"

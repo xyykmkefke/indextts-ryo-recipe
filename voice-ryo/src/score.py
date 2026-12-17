@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -95,7 +96,7 @@ class SpkEmbedder:
         import sys as _sys
         import torch
 
-        ENGINE = Path(r"<INDEX_TTS_ROOT>")
+        ENGINE = Path(os.environ.get("INDEXTTS_ROOT", "<INDEX_TTS_ROOT>"))
         _sys.path.insert(0, str(ENGINE))
         from indextts.s2mel.modules.campplus.DTDNN import CAMPPlus
 
