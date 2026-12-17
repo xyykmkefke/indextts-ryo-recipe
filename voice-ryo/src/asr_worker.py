@@ -6,7 +6,7 @@ score.py（index-tts venv）通过子进程调用本脚本：wav → 一行 JSON
 之所以跨 venv：faster-whisper 只装在工坊 venv，torch/campplus 只装在
 index-tts venv——两个 venv 各干各的，不混用（README-本地 约定）。
 
-模型：D:\\models\\whisper\\medium（本地，不联网）；ja；initial_prompt 取
+模型：<WHISPER_MODEL 或本地模型目录>（默认 medium，本地，不联网）；ja；initial_prompt 取
 工坊 config/asr_lexicon.yaml 的 prompt（角色词典偏置，README-本地 实测
 CER 15.4%→7.7%）。
 

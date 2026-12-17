@@ -14,7 +14,7 @@ DESIGN §6 命令集（M1 范围）：
 src/serve.py）与 inproc 两种引擎；全部可重复执行。
 
 必须用 index-tts 的 venv 跑（torch 在那边）：
-  C:\\Users\\ASUS\\Desktop\\index-tts\\.venv\\Scripts\\python.exe src\\cli.py ...
+  <INDEX_TTS_ROOT>\\.venv\\Scripts\\python.exe src\\cli.py ...
 """
 from __future__ import annotations
 

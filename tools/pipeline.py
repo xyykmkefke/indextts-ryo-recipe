@@ -4,7 +4,7 @@ voice-ryo 本地流水线（Windows / RTX 4060）
 
 一条龙：
   python pipeline.py run                 # inbox 全量
-  python pipeline.py run "D:\\BD\\bd02.mkv"
+  python pipeline.py run "path/to/video.mkv"
 
 单步：
   probe   探针：声道/字幕/时长/判定
