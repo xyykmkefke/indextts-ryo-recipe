@@ -6,11 +6,11 @@ MKV 留在本地，全部处理在本机完成；云主机不再参与。
 
 | 组件 | 版本 | 位置 |
 |---|---|---|
-| ffmpeg / ffprobe | 9.1 essentials | `D:\tools\ffmpeg-9.1-essentials_build\bin`（已写入用户 PATH） |
+| ffmpeg / ffprobe | 9.1 essentials | `$FFMPEG_DIR`（安装目录，已写入用户 PATH；脚本读 `FFMPEG`/`FFMPEG_DIR`） |
 | Python venv | 3.11.4 | `角色语音工坊\.venv` |
 | faster-whisper | 1.2.1（CTranslate2 4.9.2） | venv 内 |
 | CUDA 运行库 | cublas 12.9 / cudnn 9.29 | venv 内 `nvidia\*\bin`，脚本启动时自动加 DLL 目录 |
-| whisper 模型 | small 460 MB / medium 1.46 GB | `D:\models\whisper`、`D:\models\whisper\medium` |
+| whisper 模型 | small 460 MB / medium 1.46 GB | `$WHISPER_DIR`、`$WHISPER_DIR\medium` |
 
 GPU 识别正常：`ctranslate2 cuda devices: 1`，RTX 4060 Laptop 8 GB。
 
@@ -27,10 +27,10 @@ $py = "$b\.venv\Scripts\python.exe"
 & $py "$b\tools\pipeline.py" run
 
 # 只跑一集
-& $py "$b\tools\pipeline.py" run "D:\BD\bd02.mkv" --model medium
+& $py "$b\tools\pipeline.py" run "path\to\video.mkv" --model medium
 
 # 源目录直读（不搬进 inbox；源可留在其他盘）
-& $py "$b\tools\pipeline.py" probe "D:\QK Download\bctr"
+& $py "$b\tools\pipeline.py" probe "$env:MKV_DIR"
 
 # 单步
 & $py "$b\tools\pipeline.py" probe | extract | subs | slice | qc | pitch | asr
@@ -58,5 +58,5 @@ manifest.csv
 
 - **HF 直连被墙**：模型下载必须设 `HF_ENDPOINT=https://hf-mirror.com`，脚本里已默认设置
 - **ffmpeg 9.1 较新**：`astats` 输出格式与 4.x 略有差异，脚本按 `] ` 前缀切分已兼容
-- medium 已落盘在 `D:\models\whisper\medium`，`pipeline.py` 会自动优先用这个本地目录，不去联网
+- medium 已落盘在 `$WHISPER_DIR\medium`（或 `WHISPER_MODEL` 指向的目录），`pipeline.py` 会自动优先用这个本地目录，不去联网
 - 纯音合成样本会被 QC 判 `SILENT/LOWSNR`（没有动态对比），这是预期，不是 bug

@@ -1,7 +1,7 @@
 {
   "model_version": "2.5",
   "profile": {
-    "path": "C:\\Users\\ASUS\\Desktop\\git sample\\角色语音工坊\\voice-ryo\\characters\\ryo\\profile.yaml",
+    "path": "characters/ryo/profile.yaml",
     "sha12": "a6e0b848203d"
   },
   "script": {

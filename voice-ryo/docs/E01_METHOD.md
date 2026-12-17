@@ -28,7 +28,7 @@
 
 ## 1. Step 0 · 源音频准备
 
-- 源：`D:/QK Download/bctr/.../S01E01...mkv`（BD Remux，含 FLAC 立体声）。
+- 源：`$MKV_DIR/.../S01E01...mkv`（BD Remux，含 FLAC 立体声）。
 - 提取立体声母带（保留原采样率 48k、双声道，**不要**先降混）：ffmpeg → `work/tv_e01/e01_stereo.wav`（48k/2ch，1421s）。
 - 全季每集一个 `work/tv_eXX/eXX_stereo.wav`。
 
@@ -42,7 +42,7 @@
   --output_dir work/tv_e01/roformer_out --output_format WAV \
   --single_stem Vocals --log_level WARNING
 ```
-- 模型已在本地：`C:/tmp/audio-separator-models/vocals_mel_band_roformer.ckpt`（913MB，**无需下载**；yaml 同目录）。
+- 模型已在本地：`<SEPARATOR_MODEL_DIR>/vocals_mel_band_roformer.ckpt`（913MB，**无需下载**；yaml 同目录）。
 - 24min 音频约 **2:46**；onnxruntime 即便报 CUDA 版本不匹配走 CPU 也能跑完（不影响结果）。
 - 输出：`e01_stereo_(vocals)_vocals_mel_band_roformer.wav`（48k，时长与源一致，字幕时间轴可直接复用）。
 
@@ -71,7 +71,7 @@
 
 ## 5. Step 4 · 完整度校验（词级 ASR，唯一可靠手段）
 
-- 工具：faster-whisper `medium`（`D:\models\whisper`），`language=ja, vad_filter=False, word_timestamps=True`。
+- 工具：faster-whisper `medium`（`WHISPER_MODEL` 或本地模型目录），`language=ja, vad_filter=False, word_timestamps=True`。
 - **铁律：能量低洼 ≠ 句末。** 快速连读里词间的短暂低能量（如「買い出し」与「行った」之间 0.13s）会被误当句末 → 切掉后半句。**词边界只认词级 ASR 的 word.end。**
 - 每条核对：末词是否完整、是否缺开头/结尾、是否混入下一句词。
 - 案例 W02（转述店长那段）：正确行段是 **239–242**（`そういえば店長が…えっ？/時間まで練習しとけって/あと虹夏が勝手に…/怒りながら買い出し行った`）。正确边界 **[784.70, 793.45]**（含开头「そういえば店長が」+ 末尾「行った」到 793.40）；初版只切 240–242 两头都不全。
@@ -113,7 +113,7 @@
 
 | 项 | 值 |
 |---|---|
-| 分离模型 | `vocals_mel_band_roformer.ckpt`（`C:/tmp/audio-separator-models`） |
+| 分离模型 | `vocals_mel_band_roformer.ckpt`（`<SEPARATOR_MODEL_DIR>`） |
 | VAD | silero_vad，头部用 th0.30；帧 25ms/hop10ms |
 | 尾部初切 | `e0=min(b+0.12, 下一行.start-0.02)`，补静音尾 ≤0.12s |
 | 完整度 | faster-whisper medium，`vad_filter=False, word_timestamps=True` |
@@ -128,7 +128,7 @@
 | 分离 | `.venv-uvr/Scripts/audio-separator.exe` |
 | 切句/VAD/torch/soundfile/librosa | `<INDEX_TTS_ROOT>/.venv/Scripts/python.exe` |
 | ASR(faster-whisper) | `.venv/Scripts/python.exe tools/pipeline.py asr <路径>`；词级脚本按需 |
-| ffmpeg | `D:/tools/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe` |
+| ffmpeg | `$FFMPEG`（或 `FFMPEG_DIR` 下自动探测） |
 
 脚本：`tools/e01_phaseA_v4.py`(UVR) / `tools/e01_phaseA_v6.py`(Roformer) / `tools/separate_roformer.py`；
 产物目录命名：`work/e01_ryo_v4`(UVR切) → `v6`(Roformer切) → `v7`(最终筛选8条)。
