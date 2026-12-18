@@ -24,3 +24,10 @@
 - 脚本/配置的路径已改读环境变量（`INDEXTTS_ROOT`/`RYO_ROOT`/`FFMPEG`/`WHISPER_MODEL` 等，回退占位符），无需改源码；
 - 不含任何版权音频、字幕原文与模型权重；
 - 配方与数据归因结论仍有参考价值，见 `voice-ryo/docs/`（ABSORB / TRAINING_PLAYBOOK / V1_FROM_SCRATCH / V8_DATASET）。
+
+## 封存遗留项（2026-12-18 复核）
+
+> 本节为封存时的真实遗留记录，供日后单独重启使用；封存仓不因这些项继续维护，也不设自动排期。
+
+- **A 外部条件解封**：`quote_review.wav` 终审（4.1 min）、扩池重训、10 句 NOFIT 对位、情绪档位参考、roformer 重分离；tail -20/-15dB、flat p75、snr p25、turn_sim 需真样本标定。需真实音频/引擎与人工听审。
+- **C 设计边界**：仓库只含代码/文档/配置，不含音频、字幕原文与权重；不恢复开发，只接受补丁。
